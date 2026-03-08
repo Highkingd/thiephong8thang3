@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Chúc Mừng 8/3 Sinh Động</title>
+    <style>
+        /* Cài đặt nền và font chữ */
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background: linear-gradient(to bottom, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        #card { 
+            width: 100vw; 
+            height: 100vh; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+        }
+
+        /* Nút bắt đầu để bật nhạc */
+        #startBtn { 
+            padding: 15px 40px; 
+            font-size: 1.5rem; 
+            font-weight: bold;
+            background-color: #d63384; 
+            color: white; 
+            border: none; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            z-index: 20; 
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.5); 
+            transition: 0.3s; 
+            animation: bounce 1.5s infinite;
+        }
+        #startBtn:hover { 
+            background-color: #c2185b; 
+            transform: scale(1.1); 
+        }
+
+        /* Phần nội dung thiệp ẩn lúc đầu */
+        #content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        .hidden { display: none !important; }
+
+        /* Hiệu ứng chữ nổi bật */
+        h1 { 
+            color: #d63384; 
+            font-size: 3.5rem; 
+            text-align: center; 
+            text-shadow: 3px 3px 6px rgba(255,255,255,0.8); 
+            animation: pulse 2s infinite; 
+            z-index: 10; 
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .message { 
+            font-size: 1.5rem; 
+            color: #d81b60; 
+            text-align: center; 
+            z-index: 10; 
+            max-width: 80%; 
+            background: rgba(255, 255, 255, 0.7); 
+            padding: 20px; 
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        /* Tàu hỏa và Đường ray */
+        .train-container { 
+            position: absolute; 
+            bottom: 35px; 
+            left: -500px; 
+            font-size: 5rem; 
+            white-space: nowrap; 
+            animation: moveTrain 12s linear infinite; 
+            z-index: 5; 
+        }
+        .track { 
+            position: absolute; 
+            bottom: 30px; 
+            width: 100%; 
+            height: 10px; 
+            background-color: #795548; 
+            border-bottom: 4px dashed #3e2723; 
+            z-index: 4;
+        }
+
+        /* Cây cỏ trang trí hai bên đường ray */
+        .grass {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            height: 20px;
+            background-color: #8bc34a;
+            z-index: 3;
+        }
+
+        /* Các hiệu ứng Animation (Chuyển động) */
+        @keyframes moveTrain { 
+            0% { left: -500px; } 
+            100% { left: 100vw; } 
+        }
+        @keyframes pulse { 
+            0% { transform: scale(1); } 
+            50% { transform: scale(1.05); } 
+            100% { transform: scale(1); } 
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        /* Tim và hoa bay lên */
+        .floating-item { 
+            position: absolute; 
+            z-index: 1; 
+            animation: floatUp linear infinite; 
+            opacity: 0.9; 
+        }
+        @keyframes floatUp { 
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 1; } 
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <button id="startBtn">Bấm vào đây để nhận quà! 🎁</button>
+
+        <div id="content" class="hidden">
+            <h1>Chúc Mừng Ngày 8/3! 🌷</h1>
+            <div class="message">
+                Chúc một nửa thế giới luôn xinh đẹp, hạnh phúc và rạng rỡ như những đóa hoa xuân. <br>
+                Chuyến tàu mang theo tình yêu và niềm vui đã lăn bánh đến bên bạn rồi đây! ❤️
+            </div>
+            
+            <div class="grass"></div>
+            <div class="track"></div>
+            <div class="train-container">🚂🚃💖🚃💐🚃🎁🚃🥰</div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ thẻ audio.
+    </audio>
+
+    <script>
+        // Xử lý sự kiện khi bấm nút
+        document.getElementById('startBtn').addEventListener('click', function() {
+            // Ẩn nút đi
+            this.classList.add('hidden');
+            // Hiện nội dung thiệp
+            document.getElementById('content').classList.remove('hidden');
+            // Phát nhạc
+            document.getElementById('bgMusic').play();
+            // Bắt đầu tạo hiệu ứng bay
+            createFloatingItems();
+        });
+
+        // Hàm tạo hoa, tim, và sao bay ngập màn hình
+        function createFloatingItems() {
+            const icons = ['❤️', '🌸', '✨', '💖', '🌷', '🦋'];
+            
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.classList.add('floating-item');
+                // Chọn ngẫu nhiên 1 icon
+                item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                
+                // Cài đặt vị trí xuất hiện và kích thước ngẫu nhiên
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.animationDuration = (Math.random() * 4 + 3) + 's'; // Tốc độ bay 3-7s
+                item.style.fontSize = (Math.random() * 1.5 + 1) + 'rem'; // Kích thước
+                
+                document.body.appendChild(item);
+                
+                // Xóa icon sau khi bay xong để không bị nặng máy
+                setTimeout(() => { item.remove(); }, 7000);
+            }, 300); // Cứ 0.3s tạo ra 1 icon mới
+        }
+    </script>
+</body>
+</html>
